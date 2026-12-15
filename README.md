@@ -1,6 +1,12 @@
 # Real-time Face Recognition with YOLOv10
 
-**Demo:** coming soon.
+![Demo: real-time recognition on a MacBook webcam](docs/demo.gif)
+
+Measured on an Apple M1 Pro laptop (CPU only, webcam at 1920×1080): **3.987 FPS** end to end (detection + encoding + matching + drawing; 41 frames in 10.033 s). The GIF plays at that real speed.
+
+| | |
+|---|---|
+| ![Still 1](docs/still_1.jpg) | ![Still 2](docs/still_2.jpg) |
 
 ## Problem
 
@@ -42,7 +48,7 @@ Measured in the original Colab notebook (Google Colab, **NVIDIA T4 GPU**), on a 
 | Preprocess time per frame, range | 1.5 ms – 12.0 ms |
 | Postprocess time per frame, range | 0.4 ms – 90.1 ms |
 
-These timings cover detection only. They do not include face encoding or matching, so they are not an end-to-end FPS figure. No recognition accuracy was measured.
+These timings cover detection only. They do not include face encoding or matching. For an end-to-end figure on CPU, see the measurement under the demo above. No recognition accuracy was measured.
 
 ## How to run
 
@@ -52,7 +58,7 @@ pip install -r requirements.txt   # face_recognition needs dlib (CMake + a C++ c
 
 # YOLOv10 face weights (from akanametov/yolo-face)
 mkdir -p weights
-wget -O weights/yolov10m-face.pt https://github.com/akanametov/yolo-face/releases/download/v0.0.0/yolov10m-face.pt
+wget -O weights/yolov10m-face.pt https://github.com/akanametov/yolo-face/releases/download/1.0.0/yolov10m-face.pt
 ```
 
 1. **Add known faces**: create `known_faces/<Name>/` and put photos of that person inside (see [`known_faces/README.md`](known_faces/README.md)).
@@ -69,7 +75,7 @@ Options: `--weights`, `--known`, `--no-display`, and `--blur-unknown` (blur unre
 
 ## Privacy
 
-This repository contains **no biometric data**: no reference photos, no face encodings, and no names of real people. `known_faces/` is git-ignored. Only use photos of people who have given their consent, and follow the applicable data protection rules (e.g. GDPR) when you deploy face recognition.
+This repository contains **no biometric data**: no reference photos, no face encodings, and no names of real people. `known_faces/` is git-ignored. The demo shows only the author. Only use photos of people who have given their consent, and follow the applicable data protection rules (e.g. GDPR) when you deploy face recognition.
 
 ## Tech stack
 
