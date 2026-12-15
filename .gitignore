@@ -1,0 +1,30 @@
+# Reference faces are personal biometric data: never commit them
+known_faces/*
+!known_faces/README.md
+
+# Videos and raw media
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Model weights (download separately; files > 50 MB must never be committed)
+weights/
+*.pt
+*.pth
+*.onnx
+
+# Face encodings
+*.pkl
+*.npy
+*.npz
+
+# Python
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
