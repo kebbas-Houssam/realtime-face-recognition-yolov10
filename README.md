@@ -2,11 +2,11 @@
 
 ![Demo: real-time recognition on a MacBook webcam](docs/demo.gif)
 
-Measured on an Apple M1 Pro laptop (CPU only, webcam at 1920×1080): **3.987 FPS** end to end (detection + encoding + matching + drawing; 41 frames in 10.033 s). The GIF plays at that real speed.
+Measured on an Apple M1 Pro laptop (CPU only, webcam at 1920×1080, live preview window open): **4.039 FPS** end to end (detection + encoding + matching + drawing; 82 frames in 20.057 s). The GIF is a 10 s excerpt of that run and plays at real speed.
 
-| | |
-|---|---|
-| ![Still 1](docs/still_1.jpg) | ![Still 2](docs/still_2.jpg) |
+| | | |
+|---|---|---|
+| ![Still 1](docs/still_1.jpg) | ![Still 2](docs/still_2.jpg) | ![Still 3](docs/still_3.jpg) |
 
 ## Problem
 
@@ -49,6 +49,8 @@ Measured in the original Colab notebook (Google Colab, **NVIDIA T4 GPU**), on a 
 | Postprocess time per frame, range | 0.4 ms – 90.1 ms |
 
 These timings cover detection only. They do not include face encoding or matching. For an end-to-end figure on CPU, see the measurement under the demo above. No recognition accuracy was measured.
+
+Recognition fails at strong head rotation (profile view); those frames fall back to 'Person' and are blurred.
 
 ## How to run
 
